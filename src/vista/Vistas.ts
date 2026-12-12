@@ -50,7 +50,7 @@ export class VistaHorarios extends Vista {
   #tarjeta(zona: Zona, h: Horario): string {
     const afectan = this.#ctx.catalogo.avisosQueAfectan(zona.id, h);
     const alerta = afectan.map((a) =>
-      `<button class="schedule-alert ${a.tipo}" data-notice="${a.id}">${a.icono} ${e(a.etiqueta)}: ${e(a.titulo)} →</button>`).join('');
+      `<button class="schedule-alert ${a.tipo}" data-notice="${a.id}"><span aria-hidden="true">${a.icono}</span> ${e(a.etiqueta)}: ${e(a.titulo)}</button>`).join('');
     return `
       <article class="schedule-item">
         <div class="day-block"><strong>${e(h.fecha)}</strong><small>${e(h.dia)}</small></div>

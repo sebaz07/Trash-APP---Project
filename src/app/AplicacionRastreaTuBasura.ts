@@ -74,7 +74,7 @@ export class AplicacionRastreaTuBasura implements ContextoVista {
     const zonas = aviso.esGeneral() ? 'Todas las zonas de demostración' : aviso.zonas.map((z) => this.catalogo.zona(z).nombre).join(', ');
     const horario = aviso.diaAfectado ? ` · <strong>Horario afectado:</strong> ${e(aviso.diaAfectado)}` : '';
     Vista.requerir('#dialogContent').innerHTML =
-      `<span class="dialog-meta">${e(aviso.etiqueta)} · ${e(aviso.fecha)} · AVISO DE DEMOSTRACIÓN</span>
+      `<span class="dialog-meta">${e(aviso.etiqueta)} · ${e(aviso.fecha)} · Aviso de demostración</span>
        <h2 class="dialog-title">${e(aviso.titulo)}</h2><p class="dialog-body">${e(aviso.cuerpo)}</p>
        <p class="dialog-body"><strong>Zona:</strong> ${e(zonas)}${horario}. Este contenido es ficticio; consulta los canales oficiales para conocer información vigente.</p>`;
     Vista.requerir<HTMLDialogElement>('#noticeDialog').showModal();

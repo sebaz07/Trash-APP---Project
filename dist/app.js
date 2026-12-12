@@ -439,7 +439,7 @@
   _VistaHorarios_instances = new WeakSet();
   tarjeta_fn = function(zona, h) {
     const afectan = __privateGet(this, _ctx2).catalogo.avisosQueAfectan(zona.id, h);
-    const alerta = afectan.map((a) => `<button class="schedule-alert ${a.tipo}" data-notice="${a.id}">${a.icono} ${escaparHtml(a.etiqueta)}: ${escaparHtml(a.titulo)} \u2192</button>`).join("");
+    const alerta = afectan.map((a) => `<button class="schedule-alert ${a.tipo}" data-notice="${a.id}"><span aria-hidden="true">${a.icono}</span> ${escaparHtml(a.etiqueta)}: ${escaparHtml(a.titulo)}</button>`).join("");
     return `
       <article class="schedule-item">
         <div class="day-block"><strong>${escaparHtml(h.fecha)}</strong><small>${escaparHtml(h.dia)}</small></div>
@@ -574,7 +574,7 @@
       this.lecturas.marcarLeido(id);
       const zonas = aviso.esGeneral() ? "Todas las zonas de demostraci\xF3n" : aviso.zonas.map((z) => this.catalogo.zona(z).nombre).join(", ");
       const horario = aviso.diaAfectado ? ` \xB7 <strong>Horario afectado:</strong> ${escaparHtml(aviso.diaAfectado)}` : "";
-      Vista.requerir("#dialogContent").innerHTML = `<span class="dialog-meta">${escaparHtml(aviso.etiqueta)} \xB7 ${escaparHtml(aviso.fecha)} \xB7 AVISO DE DEMOSTRACI\xD3N</span>
+      Vista.requerir("#dialogContent").innerHTML = `<span class="dialog-meta">${escaparHtml(aviso.etiqueta)} \xB7 ${escaparHtml(aviso.fecha)} \xB7 Aviso de demostraci\xF3n</span>
        <h2 class="dialog-title">${escaparHtml(aviso.titulo)}</h2><p class="dialog-body">${escaparHtml(aviso.cuerpo)}</p>
        <p class="dialog-body"><strong>Zona:</strong> ${escaparHtml(zonas)}${horario}. Este contenido es ficticio; consulta los canales oficiales para conocer informaci\xF3n vigente.</p>`;
       Vista.requerir("#noticeDialog").showModal();

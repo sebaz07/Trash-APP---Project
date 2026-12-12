@@ -3,7 +3,9 @@
 Prototipo web para consultar horarios de demostración, avisos y una ruta simulada de recolección de residuos. Los datos, sectores, fechas y posiciones son **ficticios**; no corresponde a un prestador oficial.
 
 - **Actividad 4:** prototipo funcional en HTML, CSS y JavaScript (`legado/app_prototipo_act4.js`).
-- **Actividad 6:** transcripción a **TypeScript orientado a objetos** (`src/`), con la misma interfaz.
+- **Actividad 6:** transcripción a **TypeScript orientado a objetos** (`src/`), con la misma estructura de pantallas y un estilo visual renovado.
+
+**Ver en línea:** https://sebaz07.github.io/Trash-APP---Project/
 
 ## Abrir el prototipo (sin instalar nada)
 
@@ -27,7 +29,8 @@ npm test           # ejecuta las 12 pruebas unitarias del modelo
 ## Estructura
 
 ```text
-index.html, styles.css        Interfaz (diseño de la Actividad 4)
+index.html, styles.css        Interfaz (pantallas de la Actividad 4, estilo renovado)
+fonts/                        Tipografías Bricolage Grotesque y Atkinson Hyperlegible (SIL OFL 1.1)
 src/modelo/                   Clases del dominio: Zona, Horario, Aviso (+ subclases), RutaSimulada, EstadoDato
 src/servicios/                CatalogoRecoleccion (reglas aviso–zona–horario), RegistroLecturas (almacenamiento)
 src/datos/                    Datos ficticios de la demostración
@@ -47,7 +50,16 @@ legado/                       JavaScript original de la Actividad 4, como refere
 - Filtro de avisos por tipo, detalle con zona y horario afectado.
 - Ruta esquemática con avance y reinicio de la ubicación simulada.
 - Bandeja de notificaciones con marca de lectura guardada solo en este navegador.
-- Diseño adaptable a escritorio y móvil.
+- Diseño adaptable a escritorio y móvil, con barra de navegación inferior en el teléfono.
+- Guía del código de colores de canecas en Colombia (blanco, negro y verde).
+
+## Diseño visual
+
+El estilo toma elementos de la calle: la próxima recolección se muestra como una placa de señalización, las canecas usan los colores blanco, negro y verde del código nacional (Resolución 2184 de 2019) y el amarillo de baliza marca todo lo simulado. Las tipografías vienen incluidas en `fonts/`, así que la app se ve igual sin conexión a internet.
+
+## Publicación
+
+La app se publica con GitHub Pages desde la rama `main` (carpeta raíz). Como `dist/app.js` está en el repositorio, no hace falta compilar en el servidor.
 
 ## Límites
 

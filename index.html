@@ -2,94 +2,137 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#18342d" />
-  <meta name="description" content="Prototipo académico navegable para consultar horarios, avisos y una ruta simulada de recolección." />
-  <title>RastreaTuBasura | Demo académica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d2b33" />
+  <meta name="description" content="Prototipo académico para consultar horarios, avisos y una ruta simulada de recolección de residuos." />
+  <title>RastreaTuBasura · Demo académica</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2b33'/%3E%3Crect x='7' y='9' width='5' height='15' rx='1.5' fill='%23f4f6f2'/%3E%3Crect x='13.5' y='9' width='5' height='15' rx='1.5' fill='%23238147'/%3E%3Crect x='20' y='9' width='5' height='15' rx='1.5' fill='%23f5c242'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="demo-banner"><span class="pulse"></span> DEMOSTRACIÓN ACADÉMICA · Datos y ubicación simulados · No es un servicio oficial</div>
+  <a class="skip-link" href="#mainContent">Saltar al contenido</a>
+  <div class="demo-banner" role="note"><span class="beacon" aria-hidden="true"></span>Demostración académica: los horarios, avisos y la ubicación del vehículo son ficticios.</div>
+
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="RastreaTuBasura, inicio">
-      <span class="brand-mark" aria-hidden="true">♻</span>
-      <span><strong>RastreaTuBasura</strong><small>Información para separar y disponer</small></span>
+    <a class="brand" href="#inicio" data-go="inicio" aria-label="RastreaTuBasura, ir al inicio">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text"><strong>RastreaTuBasura</strong><small>Horarios y avisos de recolección</small></span>
     </a>
     <nav class="main-nav" aria-label="Navegación principal">
-      <button class="nav-link active" data-view="inicio">Inicio</button>
-      <button class="nav-link" data-view="horarios">Horarios</button>
-      <button class="nav-link" data-view="avisos">Avisos <span class="nav-count" id="noticeCount">3</span></button>
-      <button class="nav-link" data-view="rastreo">Ruta simulada</button>
+      <button class="nav-link active" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>Inicio</span></button>
+      <button class="nav-link" data-view="horarios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Horarios</span></button>
+      <button class="nav-link" data-view="avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9.5a4 4 0 0 1 0 5"/></svg><span>Avisos</span><b class="nav-count" id="noticeCount">3</b></button>
+      <button class="nav-link" data-view="rastreo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h10v8H3zM13 10.5h4l3 3v2h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg><span>Ruta</span></button>
     </nav>
     <button class="icon-button notification-button" id="notificationsButton" aria-label="Abrir notificaciones de demostración" title="Notificaciones de demostración">
-      <span aria-hidden="true">♧</span><i id="unreadDot"></i>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i id="unreadDot"></i>
     </button>
   </header>
 
   <main id="mainContent" tabindex="-1">
-    <section class="view active" id="view-inicio">
+    <!-- ============================== Inicio ============================== -->
+    <section class="view active" id="view-inicio" aria-labelledby="t-inicio">
       <div class="hero">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="leaf">✦</span> Tu zona, más informada</div>
-          <h1>La recolección,<br /><em>más fácil de seguir.</em></h1>
-          <p>Consulta horarios de demostración, revisa novedades y conoce el recorrido simulado del vehículo en un mismo lugar.</p>
-          <div class="hero-actions">
-            <button class="button primary" data-go="horarios">Consultar mi horario <span>→</span></button>
-            <button class="button quiet" data-go="rastreo">Ver ruta simulada</button>
+          <h1 id="t-inicio">Saca la basura a tiempo, sin adivinar.</h1>
+          <p class="lead">Consulta cuándo pasa el vehículo por tu sector, qué novedades hay en el servicio y por dónde va el recorrido de ejemplo.</p>
+          <label class="zone-picker">
+            <span>Tu sector</span>
+            <select id="zoneSelect" aria-label="Seleccionar zona de demostración">
+              <option value="norte">Sector Norte</option><option value="centro">Sector Centro</option><option value="sur">Sector Sur</option>
+            </select>
+          </label>
+          <p class="zone-current" id="activeZoneLabel">Sector Norte · Zona de demostración</p>
+        </div>
+
+        <div class="curb-sign" aria-live="polite">
+          <div class="sign-plate">
+            <span class="sign-caption">Próxima recolección</span>
+            <strong class="sign-time" id="nextService">Lunes · 7:00 a. m.</strong>
+            <span class="sign-waste" id="nextWaste">Residuos ordinarios y orgánicos</span>
+            <button class="sign-link" data-go="horarios">Ver la semana completa</button>
           </div>
-          <div class="trust-line"><span>●</span> Prototipo académico · Información ficticia</div>
-        </div>
-        <div class="hero-art" aria-label="Ilustración de una hoja y un camión de recolección" role="img">
-          <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="leaf-illustration">♻</div>
-          <div class="truck-card"><span class="truck-icon">▰</span><span><b>Vehículo de prueba</b><small>Recorrido simulado</small></span><span class="live-pill">DEMO</span></div>
-          <div class="art-label">♧ &nbsp; Separar · Disponer · Cuidar</div>
+          <div class="sign-post" aria-hidden="true"></div>
+          <div class="curb" aria-hidden="true">
+            <span class="bin bin-white"></span><span class="bin bin-black"></span><span class="bin bin-green"></span>
+          </div>
         </div>
       </div>
 
-      <div class="zone-strip">
-        <div><span class="mini-label">ESTÁS EXPLORANDO</span><strong id="activeZoneLabel">Sector Norte · Zona de demostración</strong></div>
-        <label class="zone-picker">Cambiar zona
-          <select id="zoneSelect" aria-label="Seleccionar zona de demostración">
-            <option value="norte">Sector Norte</option><option value="centro">Sector Centro</option><option value="sur">Sector Sur</option>
-          </select>
-        </label>
+      <div class="today-grid">
+        <article class="today-card notice-preview">
+          <span class="today-kicker"><span class="dot amber"></span>Aviso más reciente</span>
+          <h2 id="latestNoticeTitle">Jornada de recolección de prueba</h2>
+          <p id="latestNoticeMeta">Informativo · 2 nov 2026</p>
+          <button class="button ghost" id="openLatestNotice">Leer aviso</button>
+        </article>
+        <article class="today-card tracker-preview">
+          <span class="today-kicker"><span class="dot yellow"></span>Vehículo de ejemplo</span>
+          <h2 id="trackerStatus">Vehículo en recorrido</h2>
+          <p id="trackerMeta">Última actualización simulada · 8:30 a. m.</p>
+          <button class="button ghost" data-go="rastreo">Ver la ruta</button>
+        </article>
+        <article class="today-card bins-card">
+          <span class="today-kicker">Código de colores en Colombia</span>
+          <ul class="bin-guide">
+            <li><span class="swatch white"></span><span><b>Blanco</b> aprovechables: plástico, vidrio, metal, papel y cartón limpios.</span></li>
+            <li><span class="swatch black"></span><span><b>Negro</b> no aprovechables: papel higiénico, servilletas y residuos sucios.</span></li>
+            <li><span class="swatch green"></span><span><b>Verde</b> orgánicos: restos de comida y residuos de jardín.</span></li>
+          </ul>
+        </article>
       </div>
-
-      <div class="section-heading"><div><span class="mini-label">PARA HOY</span><h2>Lo que necesitas saber</h2></div><button class="text-link" data-go="avisos">Ver todos los avisos <span>→</span></button></div>
-      <div class="summary-grid">
-        <article class="summary-card next-card"><div class="card-top"><span class="card-icon green">◷</span><span class="status-tag">PRÓXIMA RECOLECCIÓN</span></div><h3 id="nextService">Lunes · 7:00 a. m.</h3><p id="nextWaste">Residuos ordinarios y orgánicos</p><button class="text-link" data-go="horarios">Ver calendario <span>→</span></button></article>
-        <article class="summary-card notice-preview"><div class="card-top"><span class="card-icon amber">✦</span><span class="status-tag">AVISO RECIENTE</span></div><h3 id="latestNoticeTitle">Jornada de recolección de prueba</h3><p id="latestNoticeMeta">Informativo · 2 nov 2026</p><button class="text-link" id="openLatestNotice">Leer aviso <span>→</span></button></article>
-        <article class="summary-card tracker-preview"><div class="card-top"><span class="card-icon blue">⌖</span><span class="status-tag">UBICACIÓN DE DEMO</span></div><h3 id="trackerStatus">Vehículo en recorrido</h3><p id="trackerMeta">Última actualización simulada · 8:30 a. m.</p><button class="text-link" data-go="rastreo">Abrir mapa simulado <span>→</span></button></article>
-      </div>
-      <div class="bottom-note"><span>ⓘ</span><p>Los horarios y avisos son ejemplos creados para evaluar el prototipo. Confirma siempre la información real con el prestador de tu servicio.</p></div>
+      <p class="fine-print">Los horarios y avisos son ejemplos creados para evaluar el prototipo. Confirma la información real con la empresa de aseo de tu municipio.</p>
     </section>
 
-    <section class="view" id="view-horarios">
-      <div class="page-heading"><div><span class="mini-label">PLANIFICA TU DISPOSICIÓN</span><h1>Horarios de recolección</h1><p>Elige una zona para consultar el calendario de demostración.</p></div><span class="demo-chip">HORARIOS FICTICIOS</span></div>
-      <div class="schedule-controls"><div class="zone-control"><span class="control-icon">⌖</span><div><small>ZONA SELECCIONADA</small><strong id="scheduleZone">Sector Norte</strong></div><select id="scheduleZoneSelect" aria-label="Cambiar zona del horario"><option value="norte">Sector Norte</option><option value="centro">Sector Centro</option><option value="sur">Sector Sur</option></select></div><div class="schedule-hint"><span>ⓘ</span> Este calendario es de muestra y puede no coincidir con rutas oficiales.</div></div>
-      <div class="estado-legend" id="estadoLegend" aria-label="Significado de los estados del dato"></div>
+    <!-- ============================= Horarios ============================= -->
+    <section class="view" id="view-horarios" aria-labelledby="t-horarios">
+      <header class="page-heading">
+        <div><h1 id="t-horarios">Horarios de recolección</h1><p>Calendario semanal de ejemplo para el sector que elijas.</p></div>
+        <span class="demo-chip">Horarios ficticios</span>
+      </header>
+      <div class="schedule-controls">
+        <div class="zone-control">
+          <div><small>Sector</small><strong id="scheduleZone">Sector Norte</strong></div>
+          <select id="scheduleZoneSelect" aria-label="Cambiar sector del horario"><option value="norte">Sector Norte</option><option value="centro">Sector Centro</option><option value="sur">Sector Sur</option></select>
+        </div>
+        <div class="estado-legend" id="estadoLegend" aria-label="Significado de los estados del dato"></div>
+      </div>
       <div class="schedule-list" id="scheduleList"></div>
-      <div class="how-to-card"><div class="how-icon">♧</div><div><h3>¿Cómo preparar tus residuos?</h3><p>Separa los materiales aprovechables, mantén los residuos en bolsas cerradas y sácalos cerca de la hora indicada. Consulta las normas locales vigentes.</p></div></div>
+      <aside class="how-to-card">
+        <h2>Antes de sacar las bolsas</h2>
+        <ul>
+          <li>Separa en blanco, negro y verde, y deja los aprovechables limpios y secos.</li>
+          <li>Cierra bien las bolsas y sácalas cerca de la hora indicada, no la noche anterior.</li>
+          <li>Revisa los avisos: un cambio de horario aparece dentro del día afectado.</li>
+        </ul>
+      </aside>
     </section>
 
-    <section class="view" id="view-avisos">
-      <div class="page-heading"><div><span class="mini-label">ACTUALIZACIONES DEL SERVICIO</span><h1>Avisos y novedades</h1><p>Mensajes de muestra organizados por tipo y fecha.</p></div><span class="demo-chip">CONTENIDO SIMULADO</span></div>
-      <div class="filter-row" role="group" aria-label="Filtrar avisos">
+    <!-- ============================== Avisos ============================== -->
+    <section class="view" id="view-avisos" aria-labelledby="t-avisos">
+      <header class="page-heading">
+        <div><h1 id="t-avisos">Avisos del servicio</h1><p>Novedades de ejemplo para tu sector y para toda la ciudad.</p></div>
+        <span class="demo-chip">Contenido simulado</span>
+      </header>
+      <div class="filter-row" role="group" aria-label="Filtrar avisos por tipo">
         <button class="filter-chip selected" data-filter="todos">Todos <span>3</span></button>
-        <button class="filter-chip" data-filter="cambio">Cambios</button>
+        <button class="filter-chip" data-filter="cambio">Cambios de horario</button>
         <button class="filter-chip" data-filter="retraso">Retrasos</button>
         <button class="filter-chip" data-filter="informativo">Informativos</button>
       </div>
       <div class="notice-list" id="noticeList"></div>
-      <div class="bottom-note"><span>ⓘ</span><p>Estos avisos no han sido publicados por una empresa de aseo ni corresponden a un evento real.</p></div>
+      <p class="fine-print">Estos avisos no los publicó ninguna empresa de aseo y no corresponden a eventos reales.</p>
     </section>
 
-    <section class="view" id="view-rastreo">
-      <div class="page-heading"><div><span class="mini-label">RECORRIDO DE EJEMPLO</span><h1>Ruta del vehículo</h1><p>Explora una ubicación simulada para evaluar esta pantalla.</p></div><span class="demo-chip warning">SIN GPS REAL</span></div>
+    <!-- =============================== Ruta =============================== -->
+    <section class="view" id="view-rastreo" aria-labelledby="t-ruta">
+      <header class="page-heading">
+        <div><h1 id="t-ruta">Ruta del vehículo</h1><p>Recorrido de ejemplo que avanza solo cuando pulsas el botón.</p></div>
+        <span class="demo-chip warning">Sin GPS real</span>
+      </header>
       <div class="tracker-layout">
         <div class="map-panel">
-          <div class="map-toolbar"><span class="map-zone"><span>⌖</span><strong id="mapZone">Sector Norte</strong></span><span class="map-updated"><span class="pulse"></span> Simulación activa</span></div>
+          <div class="map-toolbar"><strong id="mapZone">Sector Norte</strong><span class="map-live"><span class="beacon" aria-hidden="true"></span>Simulación</span></div>
           <div class="demo-map" id="demoMap" role="img" aria-label="Mapa esquemático de una ruta simulada">
             <svg class="street-map" viewBox="0 0 760 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <rect width="760" height="430" fill="#eef3eb"/>
@@ -100,32 +143,45 @@
               <path class="route-line" id="routeLine" d="M115 340 C180 285 200 270 255 255 S340 180 405 190 S485 235 555 180 S635 145 670 110"/>
             </svg>
             <div class="route-stop stop-a"><span>1</span></div><div class="route-stop stop-b"><span>2</span></div><div class="route-stop stop-c"><span>3</span></div>
-            <div class="vehicle-marker" id="vehicleMarker"><span>▰</span></div>
-            <div class="map-legend"><span><i class="legend-route"></i> Ruta de ejemplo</span><span><i class="legend-truck">▰</i> Vehículo simulado</span></div>
-            <div class="map-stamp">MAPA ESQUEMÁTICO · NO GEOGRÁFICO</div>
+            <div class="vehicle-marker" id="vehicleMarker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h10v8H3zM13 10.5h4l3 3v2h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg></div>
+            <div class="map-legend"><span><i class="legend-route"></i>Ruta de ejemplo</span><span><i class="legend-stop"></i>Parada</span></div>
+            <div class="map-stamp">Esquema, no es un mapa real</div>
           </div>
         </div>
-        <aside class="route-details"><div class="route-status"><div><span class="mini-label">ESTADO DE DEMOSTRACIÓN</span><h2 id="routeState">En recorrido</h2><span class="estado-dato simulado" title="Generado por el prototipo; no corresponde a un vehículo ni a un GPS real.">Simulado</span></div><span class="route-status-icon">▰</span></div>
-          <div class="detail-row"><span class="detail-icon">◷</span><div><small>ACTUALIZACIÓN SIMULADA</small><strong id="routeTime">8:30 a. m.</strong></div></div>
-          <div class="detail-row"><span class="detail-icon">⌖</span><div><small>PUNTO ACTUAL DE MUESTRA</small><strong id="routePlace">Cerca del Parque de muestra</strong></div></div>
-          <div class="detail-row"><span class="detail-icon">⇢</span><div><small>SIGUIENTE PARADA</small><strong id="routeNext">Cruce de la Calle 2</strong></div></div>
-          <div class="route-progress"><div class="progress-label"><span>Avance de la ruta simulada</span><b id="progressLabel">1 de 3</b></div><div class="progress-track"><span id="progressBar"></span></div></div>
+        <aside class="route-details">
+          <div class="route-status">
+            <small>Estado</small>
+            <h2 id="routeState">En recorrido</h2>
+            <span class="estado-dato simulado" title="Generado por el prototipo; no corresponde a un vehículo ni a un GPS real.">Simulado</span>
+          </div>
+          <dl class="route-facts">
+            <div><dt>Actualización</dt><dd id="routeTime">8:30 a. m.</dd></div>
+            <div><dt>Punto actual</dt><dd id="routePlace">Cerca del Parque de muestra</dd></div>
+            <div><dt>Siguiente parada</dt><dd id="routeNext">Cruce de la Calle 2</dd></div>
+          </dl>
+          <div class="route-progress"><div class="progress-label"><span>Avance</span><b id="progressLabel">1 de 3</b></div><div class="progress-track"><span id="progressBar"></span></div></div>
           <button class="button primary full" id="advanceRoute">Avanzar simulación <span>→</span></button>
-          <p class="route-disclaimer">La posición cambia solo al pulsar el botón. No usa GPS, no sigue un vehículo real y no envía datos a un servidor.</p>
+          <p class="route-disclaimer">No usa GPS, no sigue un vehículo real y no envía datos a ningún servidor.</p>
         </aside>
       </div>
-      <div class="bottom-note"><span>ⓘ</span><p>La vista esquemática demuestra interacción; no es cartografía real y no debe usarse para orientar una ruta.</p></div>
     </section>
 
-    <section class="view" id="view-notificaciones">
-      <div class="page-heading"><div><span class="mini-label">BANDEJA DEL PROTOTIPO</span><h1>Notificaciones de demostración</h1><p>Interacciones locales para revisar avisos de ejemplo.</p></div><span class="demo-chip">SOLO EN ESTE NAVEGADOR</span></div>
+    <!-- ========================== Notificaciones ========================== -->
+    <section class="view" id="view-notificaciones" aria-labelledby="t-notif">
+      <header class="page-heading">
+        <div><h1 id="t-notif">Notificaciones</h1><p>Avisos de ejemplo y si ya los revisaste.</p></div>
+        <span class="demo-chip">Solo en este navegador</span>
+      </header>
       <div class="notification-panel" id="notificationPanel"></div>
-      <button class="button quiet" id="markAllRead">Marcar avisos como revisados</button>
-      <div class="bottom-note"><span>ⓘ</span><p>No se envían notificaciones push, correo, SMS ni mensajes de WhatsApp. El estado de lectura se guarda localmente en este navegador.</p></div>
+      <button class="button ghost" id="markAllRead">Marcar todo como revisado</button>
+      <p class="fine-print">No se envían notificaciones push, correos, SMS ni mensajes de WhatsApp. El estado de lectura se guarda solo en este navegador.</p>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">♻</span><span><strong>RastreaTuBasura</strong><small>Prototipo académico de Proyecto de software</small></span></div><div class="footer-right"><span>Información de demostración</span><span class="footer-dot">·</span><span>Juan Sebastián Martínez Cabezas</span><span class="footer-dot">·</span><span>v2.0 · TypeScript</span></div></footer>
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>RastreaTuBasura</strong><small>Prototipo académico de Proyecto de software</small></span></div>
+    <p class="footer-right">Juan Sebastián Martínez Cabezas<br />Versión 2.0 en TypeScript, con información de demostración</p>
+  </footer>
 
   <dialog id="noticeDialog" class="notice-dialog"><form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button><div id="dialogContent"></div><button class="button primary" value="close">Entendido</button></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
