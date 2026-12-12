@@ -68,6 +68,7 @@
     <section class="view" id="view-horarios">
       <div class="page-heading"><div><span class="mini-label">PLANIFICA TU DISPOSICIÓN</span><h1>Horarios de recolección</h1><p>Elige una zona para consultar el calendario de demostración.</p></div><span class="demo-chip">HORARIOS FICTICIOS</span></div>
       <div class="schedule-controls"><div class="zone-control"><span class="control-icon">⌖</span><div><small>ZONA SELECCIONADA</small><strong id="scheduleZone">Sector Norte</strong></div><select id="scheduleZoneSelect" aria-label="Cambiar zona del horario"><option value="norte">Sector Norte</option><option value="centro">Sector Centro</option><option value="sur">Sector Sur</option></select></div><div class="schedule-hint"><span>ⓘ</span> Este calendario es de muestra y puede no coincidir con rutas oficiales.</div></div>
+      <div class="estado-legend" id="estadoLegend" aria-label="Significado de los estados del dato"></div>
       <div class="schedule-list" id="scheduleList"></div>
       <div class="how-to-card"><div class="how-icon">♧</div><div><h3>¿Cómo preparar tus residuos?</h3><p>Separa los materiales aprovechables, mantén los residuos en bolsas cerradas y sácalos cerca de la hora indicada. Consulta las normas locales vigentes.</p></div></div>
     </section>
@@ -104,7 +105,7 @@
             <div class="map-stamp">MAPA ESQUEMÁTICO · NO GEOGRÁFICO</div>
           </div>
         </div>
-        <aside class="route-details"><div class="route-status"><div><span class="mini-label">ESTADO DE DEMOSTRACIÓN</span><h2 id="routeState">En recorrido</h2></div><span class="route-status-icon">▰</span></div>
+        <aside class="route-details"><div class="route-status"><div><span class="mini-label">ESTADO DE DEMOSTRACIÓN</span><h2 id="routeState">En recorrido</h2><span class="estado-dato simulado" title="Generado por el prototipo; no corresponde a un vehículo ni a un GPS real.">Simulado</span></div><span class="route-status-icon">▰</span></div>
           <div class="detail-row"><span class="detail-icon">◷</span><div><small>ACTUALIZACIÓN SIMULADA</small><strong id="routeTime">8:30 a. m.</strong></div></div>
           <div class="detail-row"><span class="detail-icon">⌖</span><div><small>PUNTO ACTUAL DE MUESTRA</small><strong id="routePlace">Cerca del Parque de muestra</strong></div></div>
           <div class="detail-row"><span class="detail-icon">⇢</span><div><small>SIGUIENTE PARADA</small><strong id="routeNext">Cruce de la Calle 2</strong></div></div>
@@ -124,10 +125,11 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">♻</span><span><strong>RastreaTuBasura</strong><small>Prototipo académico de Proyecto de software</small></span></div><div class="footer-right"><span>Información de demostración</span><span class="footer-dot">·</span><span>Juan Sebastián Martínez Cabezas</span></div></footer>
+  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">♻</span><span><strong>RastreaTuBasura</strong><small>Prototipo académico de Proyecto de software</small></span></div><div class="footer-right"><span>Información de demostración</span><span class="footer-dot">·</span><span>Juan Sebastián Martínez Cabezas</span><span class="footer-dot">·</span><span>v2.0 · TypeScript</span></div></footer>
 
   <dialog id="noticeDialog" class="notice-dialog"><form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button><div id="dialogContent"></div><button class="button primary" value="close">Entendido</button></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <!-- Código TypeScript orientado a objetos compilado (src/ → dist/app.js) -->
+  <script src="dist/app.js"></script>
 </body>
 </html>
