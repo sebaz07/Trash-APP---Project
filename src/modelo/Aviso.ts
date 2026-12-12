@@ -65,7 +65,7 @@ export class AvisoInformativo extends Aviso {
   constructor(datos: DatosAviso) { super(datos); }
   get tipo(): TipoAviso { return 'informativo'; }
   get etiqueta(): string { return 'Informativo'; }
-  get icono(): string { return '✦'; }
+  get icono(): string { return 'info'; }
 }
 
 export class AvisoCambioHorario extends Aviso {
@@ -77,12 +77,12 @@ export class AvisoCambioHorario extends Aviso {
   }
   get tipo(): TipoAviso { return 'cambio'; }
   get etiqueta(): string { return 'Cambio de horario'; }
-  get icono(): string { return '↻'; }
+  get icono(): string { return 'refresh-cw'; }
 }
 
 export class AvisoRetraso extends Aviso {
   constructor(datos: DatosAviso) { super(datos); }
   get tipo(): TipoAviso { return 'retraso'; }
   get etiqueta(): string { return 'Retraso'; }
-  get icono(): string { return '◷'; }
+  get icono(): string { return 'clock'; }
 }

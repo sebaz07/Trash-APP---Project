@@ -6,7 +6,7 @@ import { Horario } from '../src/modelo/Horario';
 import { RutaSimulada } from '../src/modelo/RutaSimulada';
 import { Zona } from '../src/modelo/Zona';
 import { CatalogoRecoleccion } from '../src/servicios/CatalogoRecoleccion';
-import { AlmacenamientoMemoria, RegistroLecturas } from '../src/servicios/RegistroLecturas';
+import { AlmacenamientoMemoria, NotasPrueba, RegistroLecturas } from '../src/servicios/RegistroLecturas';
 import { crearCatalogoDemostracion, crearRutaDemostracion } from '../src/datos/DatosDemostracion';
 
 test('CA-01 · cada zona muestra su próximo horario de demostración', () => {
@@ -71,7 +71,7 @@ test('el catálogo rechaza avisos que referencian zonas inexistentes', () => {
 
 test('polimorfismo: cada subclase de Aviso define su etiqueta e ícono', () => {
   const tipos = crearCatalogoDemostracion().avisos.map((a) => [a.tipo, a.etiqueta, a.icono]);
-  assert.deepEqual(tipos, [['informativo', 'Informativo', '✦'], ['cambio', 'Cambio de horario', '↻'], ['retraso', 'Retraso', '◷']]);
+  assert.deepEqual(tipos, [['informativo', 'Informativo', 'info'], ['cambio', 'Cambio de horario', 'refresh-cw'], ['retraso', 'Retraso', 'clock']]);
 });
 
 test('CA-03 · la ruta es simulada, avanza punto a punto y reinicia al final', () => {
@@ -97,4 +97,19 @@ test('registro de lecturas: marca, persiste y tolera datos corruptos', () => {
   assert.equal(registro.hayPendientes(['n1', 'n2']), false);
   almacen.escribir(RegistroLecturas.CLAVE, '{no es json');
   assert.equal(new RegistroLecturas(almacen).estaLeido('n1'), false);
+});
+
+test('registro de lecturas: cuenta pendientes y se reinicia', () => {
+  const ids = ['n1', 'n2', 'n3'];
+  const registro = new RegistroLecturas(new AlmacenamientoMemoria());
+  registro.marcarLeido('n2');
+  assert.equal(registro.contarPendientes(ids), 2);
+  registro.reiniciar();
+  assert.equal(registro.contarPendientes(ids), 3);
+});
+
+test('CA-06 · las notas de la prueba se guardan sin espacios sobrantes', () => {
+  const almacen = new AlmacenamientoMemoria();
+  new NotasPrueba(almacen).guardar('  Participante 1: encontró su horario sin ayuda.  ');
+  assert.equal(new NotasPrueba(almacen).leer(), 'Participante 1: encontró su horario sin ayuda.');
 });

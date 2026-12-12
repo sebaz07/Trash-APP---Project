@@ -23,18 +23,19 @@ Requisitos: Node.js 18 o superior.
 ```bash
 npm install        # instala TypeScript y esbuild (solo desarrollo)
 npm run build      # verifica tipos y genera dist/app.js desde src/
-npm test           # ejecuta las 12 pruebas unitarias del modelo
+npm test           # ejecuta las 14 pruebas unitarias del modelo
 ```
 
 ## Estructura
 
 ```text
-index.html, styles.css        Interfaz (pantallas de la Actividad 4, estilo renovado)
-fonts/                        Tipografías Bricolage Grotesque y Atkinson Hyperlegible (SIL OFL 1.1)
+index.html, styles.css        Interfaz (pantallas de la Actividad 4 con el diseño de Lovable)
+assets/                       Logo, ilustración del inicio y canecas (SVG)
+fonts/                        Tipografía Figtree (SIL OFL 1.1)
 src/modelo/                   Clases del dominio: Zona, Horario, Aviso (+ subclases), RutaSimulada, EstadoDato
-src/servicios/                CatalogoRecoleccion (reglas aviso–zona–horario), RegistroLecturas (almacenamiento)
+src/servicios/                CatalogoRecoleccion (reglas aviso–zona–horario), RegistroLecturas y NotasPrueba
 src/datos/                    Datos ficticios de la demostración
-src/vista/                    Vista (abstracta) y una clase por pantalla; Notificador
+src/vista/                    Vista (abstracta), una clase por pantalla, Componentes, Iconos y Notificador
 src/app/                      AplicacionRastreaTuBasura (controlador) y main.ts (punto de entrada)
 tests/                        Pruebas unitarias (node:test)
 dist/app.js                   Código compilado que carga index.html
@@ -50,12 +51,20 @@ legado/                       JavaScript original de la Actividad 4, como refere
 - Filtro de avisos por tipo, detalle con zona y horario afectado.
 - Ruta esquemática con avance y reinicio de la ubicación simulada.
 - Bandeja de notificaciones con marca de lectura guardada solo en este navegador.
-- Diseño adaptable a escritorio y móvil, con barra de navegación inferior en el teléfono.
+- Diseño adaptable a escritorio y móvil.
 - Guía del código de colores de canecas en Colombia (blanco, negro y verde).
+- Pantalla Alcance y pruebas con notas de la revisión de comprensión.
 
 ## Diseño visual
 
-El estilo toma elementos de la calle: la próxima recolección se muestra como una placa de señalización, las canecas usan los colores blanco, negro y verde del código nacional (Resolución 2184 de 2019) y el amarillo de baliza marca todo lo simulado. Las tipografías vienen incluidas en `fonts/`, así que la app se ve igual sin conexión a internet.
+La interfaz sigue el diseño aprobado en Lovable en la Actividad 4 (https://ready-made-dreamspace.lovable.app/): verde bosque como color principal, dorado para todo lo que es demostración o simulado, tarjetas blancas con sombra suave y tipografía Figtree. Se agregaron:
+
+- logo propio y una ilustración del camión recolector (`assets/`, SVG hechos para el proyecto);
+- canecas con el código de colores colombiano (Resolución 2184 de 2019);
+- íconos Lucide (licencia ISC) guardados como trazos SVG en `src/vista/Iconos.ts`;
+- la pantalla **Alcance y pruebas**, con las condiciones de la revisión de comprensión (CA-06) y un campo de observaciones que se guarda en el navegador.
+
+La fuente viene en `fonts/`, así que la app se ve igual sin internet.
 
 ## Publicación
 

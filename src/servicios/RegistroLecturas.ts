@@ -67,4 +67,31 @@ export class RegistroLecturas {
     for (const id of ids) if (!this.#leidos.has(id)) return true;
     return false;
   }
+
+  /** Cuántos de los avisos indicados siguen sin revisar. */
+  contarPendientes(ids: Iterable<string>): number {
+    let n = 0;
+    for (const id of ids) if (!this.#leidos.has(id)) n++;
+    return n;
+  }
+
+  /** Restablece la demostración: todos los avisos vuelven a "Nuevo". */
+  reiniciar(): void {
+    this.#leidos.clear();
+    this.#guardar();
+  }
+}
+
+/**
+ * Observaciones de la prueba exploratoria (CA-06), guardadas solo en este navegador.
+ */
+export class NotasPrueba {
+  static readonly CLAVE = 'rtb-notes';
+  readonly #almacen: Almacenamiento;
+
+  constructor(almacen: Almacenamiento) { this.#almacen = almacen; }
+
+  leer(): string { return this.#almacen.leer(NotasPrueba.CLAVE) ?? ''; }
+
+  guardar(texto: string): void { this.#almacen.escribir(NotasPrueba.CLAVE, texto.trim()); }
 }

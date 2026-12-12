@@ -27,6 +27,8 @@ export class RutaSimulada {
   }
 
   get puntoActual(): PuntoRuta { return this.#puntos[this.#indice]; }
+  /** Copia de los puntos del recorrido (solo lectura para la vista). */
+  get puntos(): readonly PuntoRuta[] { return [...this.#puntos]; }
   get posicion(): number { return this.#indice + 1; }
   get totalPuntos(): number { return this.#puntos.length; }
   get finalizada(): boolean { return this.#indice === this.#puntos.length - 1; }
